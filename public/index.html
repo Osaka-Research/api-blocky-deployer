@@ -42,6 +42,7 @@
     <div class="eyebrow">One provider at a time</div>
     <h1>Build a stack. Ship a site.</h1>
     <p class="lead">Add the Vercel server block, stack service keys, then deploy a GitHub repository with one click. Credentials stay in this tab until you choose to send them.</p>
+    <div id="pagesNotice" class="privacy hidden"><b>GitHub Pages mode</b><br>This hosted page is static, so it cannot run the deployment API. To deploy, clone this repo and run <code>npm start</code> locally; then open <code>http://127.0.0.1:4173</code>.</div>
     <div class="layout">
       <div class="card" id="setup">
         <div class="stack-stage"><h2>Build your service stack</h2><p>Place the Vercel server block first. Add AI, database, and other provider blocks, then choose Deploy. Only then are the Vercel token and service keys sent to Vercel.</p>
@@ -80,6 +81,7 @@
   <script>
     const piecesEl=document.querySelector('#pieces'),nextForm=document.querySelector('#nextForm'),out=document.querySelector('#output'),env=document.querySelector('#env'),status=document.querySelector('#status'),stack=[];
     const byId=id=>document.getElementById(id),safeName=value=>value.trim().toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+    if(location.hostname.endsWith('github.io')){byId('pagesNotice').classList.remove('hidden');byId('deploy').classList.add('hidden');}
     function render(){piecesEl.replaceChildren();stack.forEach((piece,index)=>{const card=document.createElement('div');card.className='piece';const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{stack.splice(index,1);render();byId('generate').disabled=!stack.some(item=>item.type!=='Server');out.classList.remove('show');env.textContent='';byId('deployResult').replaceChildren();});const title=document.createElement('strong');title.textContent=`${piece.type} block · ${piece.provider}`;const detail=document.createElement('span');detail.textContent=(piece.variable||piece.projectName||'Vercel deploy')+(piece.url?' · '+piece.url:'')+' · '+(piece.secret?'key added':'no key');card.append(remove,title,detail);piecesEl.append(card);});byId('deploy').disabled=!stack.some(item=>item.type==='Server'&&item.secret);}
     function addPiece(piece){stack.push(piece);render();out.classList.remove('show');env.textContent='';byId('deployResult').replaceChildren();}
     function revealNext(){nextForm.classList.remove('hidden');byId('serviceSecret').focus();status.textContent='Server block placed. Choose the next service block.';}

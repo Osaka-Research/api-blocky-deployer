@@ -2,6 +2,8 @@
 
 A blocky, local-first setup tool for deploying a GitHub project to Vercel and attaching service API keys as encrypted production environment variables.
 
+GitHub Pages: [API Blockcraft](https://osaka-research.github.io/api-blocky-deployer/). Pages hosts the static interface; use the local launcher below to run the deploy API.
+
 ## Start the tool
 
 ```sh
