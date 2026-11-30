@@ -24,7 +24,8 @@ module.exports = async function deployVercel(req, res) {
   const allowedOrigins = new Set([
     process.env.CANVAS_ORIGIN,
     vercelHost ? `https://${vercelHost}` : '',
-    requestHost ? `https://${requestHost}` : ''
+    requestHost ? `https://${requestHost}` : '',
+    requestHost && /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(requestHost) ? `http://${requestHost}` : ''
   ].filter(Boolean));
   if (origin && allowedOrigins.size && !allowedOrigins.has(origin)) {
     res.statusCode = 403;
@@ -80,9 +81,9 @@ module.exports = async function deployVercel(req, res) {
       res.statusCode = 400;
       return res.end(JSON.stringify({ error: 'A service environment key is invalid, empty, duplicated, or too long.' }));
     }
-    if (/^(VERCEL_TOKEN|SERVER_PROVIDER_TOKEN)$/i.test(key)) {
+    if (/^(VERCEL_TOKEN|RENDER_API_KEY|SERVER_PROVIDER_TOKEN)$/i.test(key)) {
       res.statusCode = 400;
-      return res.end(JSON.stringify({ error: 'The Vercel access token must never be added as an app environment variable.' }));
+      return res.end(JSON.stringify({ error: 'A hosting API key must never be added as an app environment variable.' }));
     }
     seen.add(key);
     environmentVariables.push({ key, value, target: 'production', type: 'encrypted' });

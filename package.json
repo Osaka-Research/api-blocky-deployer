@@ -2,7 +2,7 @@
   "name": "api-blocky-deployer",
   "version": "1.0.0",
   "private": true,
-  "description": "Blocky local tool for deploying GitHub projects to Vercel",
+  "description": "Blocky tool for deploying GitHub projects to Vercel or Render",
   "scripts": {
     "start": "node server.js"
   }
